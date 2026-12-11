@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The game engine lives in `src/game/ceu-aberto.ts` (ported single-file script, `@ts-nocheck`, drives the DOM by element id) and is started from `src/routes/index.tsx` via dynamic import in `useEffect`. Why: it is browser-only and must not run during SSR.
+- Tunable control rules (flap stages, throttle lever mapping) live in `src/game/controls.ts` with tests in `src/test/controls.test.ts`. Why: keeps player-facing rules testable outside the engine.
+- `three` is pinned to 0.128.0. Why: the engine was written for r128 lighting/colour behaviour; newer versions change the look.
