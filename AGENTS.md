@@ -34,3 +34,6 @@ use the editor.
 - The game engine lives in `src/game/ceu-aberto.ts` (ported single-file script, `@ts-nocheck`, drives the DOM by element id) and is started from `src/routes/index.tsx` via dynamic import in `useEffect`. Why: it is browser-only and must not run during SSR.
 - Tunable control rules (flap stages, throttle lever mapping) live in `src/game/controls.ts` with tests in `src/test/controls.test.ts`. Why: keeps player-facing rules testable outside the engine.
 - `three` is pinned to 0.128.0. Why: the engine was written for r128 lighting/colour behaviour; newer versions change the look.
+- Aircraft specs, liveries and 3D model builders live in `src/game/aircraft.ts`; plane index 0 must stay the starter light aircraft. Why: the career starts with it and tests assert it.
+- Career rules (job generation, pay, landing bonus, crash penalty, buying) live in `src/game/career.ts` with tests in `src/test/career.test.ts`; the engine only calls them. Why: money rules must be testable.
+- Career progress is saved in localStorage key `ceu-career`. Why: no accounts in the app yet.

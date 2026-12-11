@@ -5,7 +5,7 @@ import "../game/ceu-aberto.css";
 
 const TITLE = "Céu Aberto — simulador de voo 3D";
 const DESCRIPTION =
-  "Simulador de voo arcade em 3D: escolhe um avião comercial ou militar, descola, aterra e cumpre missões entre aeroportos, com alavanca de aceleração e flaps em 4 fases.";
+  "Simulador de voo arcade em 3D: escolhe um avião comercial ou militar, descola, aterra e cumpre missões ou faz carreira a transportar passageiros e mercadoria entre aeroportos.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,6 +82,7 @@ function Index() {
         <span>IDLE</span>
         <b id="thrP">0%</b>
       </div>
+      <canvas id="map" width={220} height={220} aria-label="Mini-mapa dos aeroportos" />
       <button id="exit">Menu (Esc)</button>
       <div id="menu" className="s0">
         <div>
@@ -100,8 +101,17 @@ function Index() {
                 Apanha passageiros num aeroporto e leva-os a outro. Aterragens suaves dão bónus.
               </span>
             </button>
+            <button className="mode" data-m="car">
+              <b>Carreira</b>
+              <span>
+                Começa com uma avioneta, faz trabalhos de passageiros ou mercadoria, ganha dinheiro
+                e compra aviões maiores.
+              </span>
+            </button>
           </div>
           <div id="cards" />
+          <div id="livs" />
+          <div id="career" />
           <button id="go">Descolar</button>
           <button id="back">Mudar de modo</button>
           <small>
